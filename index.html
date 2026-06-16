@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRANZLY — AI Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<canvas id="webgl-canvas"></canvas>
+
+<div id="noise"></div>
+<div id="prog"></div>
+
+<div id="loader">
+  <div class="loader__bar">
+    <div class="loader__fill" id="loaderFill"></div>
+  </div>
+  <span class="loader__label mono" id="loaderPct">0%</span>
+</div>
+
+<div id="notif" class="mono">
+  Zpráva odeslána — odpovíme do 24 hodin.
+</div>
+
+<header id="header">
+  <div class="n-logo mono">BRAN<span>ZLY</span></div>
+  <nav class="nav">
+    <button class="n-link mono" data-go="1">O nás</button>
+    <button class="n-link mono" data-go="2">Služby</button>
+    <button class="n-link mono" data-go="4">Ceník</button>
+    <button class="n-link n-cta mono" data-go="5">Konzultace →</button>
+  </nav>
+</header>
+
+<div id="dotnav"></div>
+<div id="secIdx" class="mono">01 / 07</div>
+
+<div id="sw">
+
+  <!-- ── S0 HERO ──────────────────────────────────────────── -->
+  <div class="sec" id="s0">
+    <div class="s-inner">
+      <div class="htag mono fi2 d0">
+        <div class="ldot"></div>Next-Gen AI Agentura · Plzeň · CZ
+      </div>
+      <h1 class="bh">
+        <span class="lw"><span class="li d0">BRAN<span class="gld">ZLY</span></span></span>
+      </h1>
+      <p class="sdesc fi2 d2">
+        Bereme vaši firmu a dáme jí do ruky nástroje, které dřív měly jen velké korporace.
+        Automatizace, weby, aplikace a AI — vše pod jednou střechou, v Plzni.
+      </p>
+      <div class="scroll-cue fi2 d3">
+        <div class="sbar"></div>
+        <span class="mono">Scroll dolů</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── S1 MANIFESTO ────────────────────────────────────── -->
+  <div class="sec" id="s1">
+    <div class="s-inner two">
+      <div>
+        <div class="eyebrow mono fi2 d0">// 01 · Manifesto</div>
+        <h2 class="sh">
+          <span class="lw"><span class="li d0">Nejsme</span></span>
+          <span class="lw"><span class="li d1">agentura.</span></span>
+          <span class="lw"><span class="li d2"><em>Jsme posila</em></span></span>
+          <span class="lw"><span class="li d3">vašeho týmu.</span></span>
+        </h2>
+        <div class="mqtext fi2 d3">
+          Zatímco ostatní fakturují schůzky, my doručujeme funkční věci.
+          U prvního projektu šetříme klientům průměrně <strong>60–80 % manuální práce</strong> — a to je číslo z praxe, ne z prospektu.<br /><br />
+          Jsme malý tým z Plzně. Neztrácíme čas přeposíláním mailů přes account managery —
+          prostě <strong>mluvíte s tím, kdo to staví</strong>. A výsledky jsou vidět rychle.
+        </div>
+      </div>
+
+      <div class="ibs fi2 d2">
+        <div class="ib">
+          <div class="ibn mono">01</div>
+          <div class="ibt">Mluvíte rovnou se zakladateli</div>
+          <div class="ibb">Žádný account manager uprostřed. Kdo to s vámi vymyslí, ten to také postaví.</div>
+        </div>
+        <div class="ib">
+          <div class="ibn mono">02</div>
+          <div class="ibt">Ceny pro první klienty</div>
+          <div class="ibb">Prvních 10 klientů platí o 20–40 % méně, a tato cena jim zůstane na 24 měsíců. Žádný háček.</div>
+        </div>
+        <div class="ib">
+          <div class="ibn mono">03</div>
+          <div class="ibt">Správný nástroj pro váš případ</div>
+          <div class="ibb">GPT-4o, Claude, Gemini — nejedeme na jednu kartu. Vybereme to, co vám opravdu sedí.</div>
+        </div>
+        <div class="ib">
+          <div class="ibn mono">04</div>
+          <div class="ibt">Bez zbytečného kecu</div>
+          <div class="ibb">Každý týden demo, každý krok vidíte. Od prvního nápadu k hotové věci jdeme co nejpříměji.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── S2 SERVICES ────────────────────────────────────── -->
+  <div class="sec" id="s2">
+    <div class="s-inner" style="width:100%">
+      <div class="two" style="margin-bottom:2rem; align-items:end">
+        <div>
+          <div class="eyebrow mono fi2 d0">// 02 · Služby</div>
+          <h2 class="sh">
+            <span class="lw"><span class="li d0">Co</span></span>
+            <span class="lw"><span class="li d1"><em>umíme</em></span></span>
+          </h2>
+        </div>
+        <p class="sdesc fi2 d2">
+          Každou věc zvládneme samostatně nebo jako součást většího celku. Záleží jen na tom, co teď potřebujete.
+        </p>
+      </div>
+
+      <div class="srvl fi2 d2">
+        <div class="si">
+          <div class="sin mono">01</div>
+          <div>
+            <div class="sititle">Automatizace — přestaňte dělat věci ručně</div>
+            <div class="sitags">
+              <span class="sitag mono">Workflow AI</span>
+              <span class="sitag mono">Multi-Agent</span>
+              <span class="sitag mono">n8n / Make</span>
+              <span class="sitag mono">RPA</span>
+            </div>
+          </div>
+          <div class="siarr">→</div>
+        </div>
+        <div class="si">
+          <div class="sin mono">02</div>
+          <div>
+            <div class="sititle">Weby, které nejsou jen vizitka</div>
+            <div class="sitags">
+              <span class="sitag mono">React / Next.js</span>
+              <span class="sitag mono">WebGL</span>
+              <span class="sitag mono">Three.js</span>
+              <span class="sitag mono">E-commerce</span>
+            </div>
+          </div>
+          <div class="siarr">→</div>
+        </div>
+        <div class="si">
+          <div class="sin mono">03</div>
+          <div>
+            <div class="sititle">Aplikace na míru — web i mobil</div>
+            <div class="sitags">
+              <span class="sitag mono">SaaS</span>
+              <span class="sitag mono">React Native</span>
+              <span class="sitag mono">iOS / Android</span>
+              <span class="sitag mono">Python</span>
+            </div>
+          </div>
+          <div class="siarr">→</div>
+        </div>
+        <div class="si">
+          <div class="sin mono">04</div>
+          <div>
+            <div class="sititle">AI asistent, který zná váš byznys</div>
+            <div class="sitags">
+              <span class="sitag mono">GPT-4o</span>
+              <span class="sitag mono">Claude</span>
+              <span class="sitag mono">RAG</span>
+              <span class="sitag mono">Fine-tuning</span>
+            </div>
+          </div>
+          <div class="siarr">→</div>
+        </div>
+        <div class="si">
+          <div class="sin mono">05</div>
+          <div>
+            <div class="sititle">Data, ze kterých jde číst — ne jen sledovat</div>
+            <div class="sitags">
+              <span class="sitag mono">ML Models</span>
+              <span class="sitag mono">Grafana</span>
+              <span class="sitag mono">BI</span>
+              <span class="sitag mono">Predikce</span>
+            </div>
+          </div>
+          <div class="siarr">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── S3 PROCESS ─────────────────────────────────────── -->
+  <div class="sec" id="s3">
+    <div class="s-inner two">
+      <div>
+        <div class="eyebrow mono fi2 d0">// 03 · Proces</div>
+        <h2 class="sh">
+          <span class="lw"><span class="li d0">Víte přesně,</span></span>
+          <span class="lw"><span class="li d1"><em>co se děje.</em></span></span>
+        </h2>
+        <p class="sdesc fi2 d2" style="margin-top:1.2rem">
+          Nesnášíme projekty, kde se tři měsíce nic nevidí a pak přijde faktura. Takhle to u nás nefunguje.
+        </p>
+
+        <div class="steps fi2 d3">
+          <div class="stp">
+            <div class="stpn mono">01</div>
+            <div>
+              <div class="stpt mono">Zjistíme, co vlastně potřebujete</div>
+              <div class="stpb">Společně projdeme váš byznys a navrhneme postup včetně reálného odhadu přínosu. Trvá 1–3 dny.</div>
+            </div>
+          </div>
+          <div class="stp">
+            <div class="stpn mono">02</div>
+            <div>
+              <div class="stpt mono">Ukážeme vám to ještě před smlouvou</div>
+              <div class="stpb">Do dvou týdnů máte v ruce funkční prototyp. Teprve pak se rozhodujete, jestli jedeme dál.</div>
+            </div>
+          </div>
+          <div class="stp">
+            <div class="stpn mono">03</div>
+            <div>
+              <div class="stpt mono">Stavíme a propojujeme</div>
+              <div class="stpb">Každý týden vidíte pokrok. Napojíme to na vaše stávající nástroje bez zbytečného přepisování.</div>
+            </div>
+          </div>
+          <div class="stp">
+            <div class="stpn mono">04</div>
+            <div>
+              <div class="stpt mono">Spustíme to a doladíme</div>
+              <div class="stpb">Prvních 30 dní po spuštění ladíme zdarma podle toho, co říkají data — ne dojmy.</div>
+            </div>
+          </div>
+          <div class="stp">
+            <div class="stpn mono">05</div>
+            <div>
+              <div class="stpt mono">Zůstaneme s vámi</div>
+              <div class="stpb">Jak váš byznys roste, rosteme s ním. Neodcházíme po předání — jsme k dispozici dlouhodobě.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="statboxes fi2 d2">
+          <div class="sb">
+            <div class="sbn">60–80 %</div>
+            <div class="sbl mono">Úspora manuální práce</div>
+          </div>
+          <div class="sb">
+            <div class="sbn">+35 %</div>
+            <div class="sbl mono">Průměrný nárůst konverzí</div>
+          </div>
+          <div class="sb">
+            <div class="sbn">24 h</div>
+            <div class="sbl mono">Garantovaná odezva</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── S4 PRICING ─────────────────────────────────────── -->
+  <div class="sec" id="s4">
+    <div class="s-inner" style="width:100%">
+      <div class="two" style="margin-bottom:2rem; align-items:end">
+        <div>
+          <div class="eyebrow mono fi2 d0">// 04 · Ceník</div>
+          <h2 class="sh">
+            <span class="lw"><span class="li d0">Co to</span></span>
+            <span class="lw"><span class="li d1"><em>stojí</em></span></span>
+          </h2>
+        </div>
+        <p class="sdesc fi2 d2">
+          Žádné skryté poplatky, žádné překvapení na faktuře. Prvních 10 klientů platí o 20–40 % méně — a tato cena jim zůstane na 24 měsíců.
+        </p>
+      </div>
+
+      <div class="pgrid fi2 d2">
+        <!-- Basic -->
+        <div class="plan">
+          <div class="pt2 mono">Základní</div>
+          <div class="pname">Basic</div>
+          <div class="pprice">4 485</div>
+          <div class="pper mono">Kč / měsíčně</div>
+          <div class="pl"></div>
+          <div class="pf">1 AI agent 24/7</div>
+          <div class="pf">50 operací / měsíc</div>
+          <div class="pf">7 dní log historie</div>
+          <div class="pf">Emailová podpora</div>
+          <div class="pf off">Export dat</div>
+          <div class="pf off">API přístup</div>
+          <button class="pbtn mono" data-go="5">Začít →</button>
+        </div>
+
+        <!-- Pro — featured -->
+        <div class="plan plan--feat">
+          <div class="pbadge mono">Nejoblíbenější</div>
+          <div class="pt2 mono">Profesionální</div>
+          <div class="pname">Pro</div>
+          <div class="pprice">11 985</div>
+          <div class="pper mono">Kč / měsíčně</div>
+          <div class="pl"></div>
+          <div class="pf">5 AI agentů 24/7</div>
+          <div class="pf">500 operací / měsíc</div>
+          <div class="pf">30 dní log historie</div>
+          <div class="pf">Prioritní podpora 4h SLA</div>
+          <div class="pf">Export CSV / JSON</div>
+          <div class="pf off">REST API přístup</div>
+          <button class="pbtn mono" data-go="5">Vybrat Pro →</button>
+        </div>
+
+        <!-- Business -->
+        <div class="plan">
+          <div class="pt2 mono">Podnikový</div>
+          <div class="pname">Business</div>
+          <div class="pprice pprice--custom">Na dotaz</div>
+          <div class="pper mono">Individuální řešení</div>
+          <div class="pl"></div>
+          <div class="pf">20 AI agentů 24/7</div>
+          <div class="pf">Neomezené operace</div>
+          <div class="pf">365 dní log historie</div>
+          <div class="pf">Dedikovaná podpora 1h SLA</div>
+          <div class="pf">Export CSV / JSON / XML</div>
+          <div class="pf">REST API přístup</div>
+          <button class="pbtn mono" data-go="5">Kontaktujte nás →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── S5 CONTACT ─────────────────────────────────────── -->
+  <div class="sec" id="s5">
+    <div class="s-inner cgrid">
+      <div>
+        <div class="eyebrow mono fi2 d0">// 05 · Kontakt</div>
+        <h2 class="sh">
+          <span class="lw"><span class="li d0">Napište nám.</span></span>
+          <span class="lw"><span class="li d1"><em>Odpovíme dnes.</em></span></span>
+        </h2>
+        <p class="sdesc fi2 d2" style="margin-top:1.2rem">
+          Prvních pár klientů bude mít naši plnou pozornost a zvýhodněné ceny. Zbývá jen pár míst — pokud vás to zajímá, ozvěte se teď.
+        </p>
+
+        <div class="fi2 d3" style="margin-top:2rem">
+          <div class="crow"><div class="crl mono">Email</div><div class="crv">agencybranzly@gmail.com</div></div>
+          <div class="crow"><div class="crl mono">Sídlo</div><div class="crv">Plzeň, Česká republika</div></div>
+          <div class="crow"><div class="crl mono">Odezva</div><div class="crv">Do 24 hodin</div></div>
+          <div class="crow"><div class="crl mono">Status</div><div class="crv crv--accent">Early Adopter místa k dispozici</div></div>
+        </div>
+      </div>
+
+      <div class="fi2 d2">
+        <div class="fg2">
+          <div class="fgrp">
+            <label class="flab mono">Jméno</label>
+            <input class="finp" type="text" placeholder="Jan Novák" />
+          </div>
+          <div class="fgrp">
+            <label class="flab mono">Email</label>
+            <input class="finp" type="email" placeholder="jan@firma.cz" />
+          </div>
+        </div>
+        <div class="fgrp">
+          <label class="flab mono">Společnost</label>
+          <input class="finp" type="text" placeholder="Název vaší společnosti" />
+        </div>
+        <div class="fgrp">
+          <label class="flab mono">Zájem o</label>
+          <select class="finp">
+            <option value="" disabled selected>Vyberte službu</option>
+            <option>AI Automatizace procesů</option>
+            <option>Tvorba webu</option>
+            <option>Mobilní / webová aplikace</option>
+            <option>AI asistent / chatbot</option>
+            <option>Datová analytika</option>
+            <option>Nevím — chci konzultaci</option>
+          </select>
+        </div>
+        <div class="fgrp">
+          <label class="flab mono">Projekt</label>
+          <textarea class="finp fta" placeholder="Stručně popište svůj projekt nebo výzvu..."></textarea>
+        </div>
+        <button class="fsub mono" id="fsubBtn">Odeslat zprávu →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── S6 CTA ──────────────────────────────────────────── -->
+  <div class="sec sec--cta" id="s6">
+    <div class="ctai">
+      <div class="ctag mono fi2 d0">Tak co — jedeme?</div>
+      <h2 class="ctah">
+        <span class="lw"><span class="li d0">Pojďme to</span></span>
+        <span class="lw"><span class="li d1"><em>rozjet</em></span></span>
+      </h2>
+      <p class="ctasub mono fi2 d2">30 minut zdarma · žádný závazek · odpovíme do 24 h</p>
+      <div class="btns fi2 d3">
+        <button class="btng mono" data-go="5">Domluvit schůzku</button>
+        <button class="btno mono" data-go="4">Podívat se na ceny</button>
+      </div>
+    </div>
+
+    <div class="site-footer fi2 d4">
+      <div class="flogo mono">Branzly</div>
+      <p class="fp mono">AI Agency · Plzeň · CZ</p>
+      <p class="fp mono">© 2025 Branzly · Všechna práva vyhrazena</p>
+      <p class="fp mono" style="margin-top:8px">
+        <a href="policies.html" style="color:rgba(255,255,255,0.35); text-decoration:none; letter-spacing:0.14em; font-size:9px; transition:color 0.2s" onmouseover="this.style.color='rgba(255,255,255,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Ochrana osobních údajů &nbsp;·&nbsp; Podmínky užití &nbsp;·&nbsp; Cookies</a>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three":            "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/":    "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/",
+      "gsap":             "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
+    }
+  }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

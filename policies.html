@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Právní dokumenty — Branzly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #050507;
+      --surface:  #0d0d18;
+      --border:   rgba(255,255,255,0.09);
+      --text:     #ececec;
+      --dim:      rgba(236,236,236,0.65);
+      --muted:    rgba(236,236,236,0.38);
+      --accent:   #6c63ff;
+      --accent2:  #00e5ff;
+      --mono:     'Space Mono', monospace;
+      --sans:     'DM Sans', sans-serif;
+      --max-w:    820px;
+      --pad:      clamp(24px, 6vw, 80px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(108,99,255,0.25); }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: rgba(108,99,255,0.4); }
+
+    /* ── HEADER ── */
+    .site-header {
+      padding: 28px var(--pad);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .back {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back:hover { color: var(--text); }
+
+    /* ── NAV TABS ── */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5,5,7,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0;
+      padding: 0 var(--pad);
+      overflow-x: auto;
+    }
+    .tab {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      padding: 18px 24px;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent2); border-color: var(--accent2); }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px var(--pad) 100px;
+    }
+
+    /* ── SECTION BLOCK ── */
+    .doc-section {
+      display: none;
+    }
+    .doc-section.visible { display: block; }
+
+    /* ── TYPOGRAPHY ── */
+    .doc-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      color: var(--accent2);
+      margin-bottom: 16px;
+    }
+    .doc-title {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 200;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .doc-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #fff;
+      margin: 40px 0 12px;
+      font-family: var(--mono);
+    }
+    h2::before {
+      content: '// ';
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--dim);
+      margin-bottom: 14px;
+    }
+
+    ul {
+      list-style: none;
+      margin-bottom: 14px;
+      padding-left: 0;
+    }
+    ul li {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--dim);
+      padding: 5px 0 5px 20px;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .highlight-box {
+      background: rgba(108,99,255,0.07);
+      border: 1px solid rgba(108,99,255,0.20);
+      border-left: 3px solid var(--accent);
+      padding: 18px 22px;
+      margin: 24px 0;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(236,236,236,0.75);
+      line-height: 1.7;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      margin-top: 40px;
+    }
+    .contact-box p { margin: 0; }
+    .contact-box strong { color: #fff; font-weight: 500; }
+    .contact-box a { color: var(--accent2); text-decoration: none; }
+    .contact-box a:hover { text-decoration: underline; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px var(--pad);
+      text-align: center;
+    }
+    .site-footer p {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin: 0;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">BRAN<span>ZLY</span></a>
+    <a href="index.html" class="back">← Zpět na web</a>
+  </header>
+
+  <nav class="tabs">
+    <a href="#gdpr"     class="tab active" onclick="show('gdpr',this)">Ochrana osobních údajů</a>
+    <a href="#podminky" class="tab"        onclick="show('podminky',this)">Podmínky užití</a>
+    <a href="#cookies"  class="tab"        onclick="show('cookies',this)">Cookies</a>
+  </nav>
+
+  <main>
+
+    <!-- ════════════════════════════════════════
+         1. GDPR — OCHRANA OSOBNÍCH ÚDAJŮ
+    ════════════════════════════════════════ -->
+    <section class="doc-section visible" id="gdpr">
+
+      <div class="doc-eyebrow">// Právní dokumenty · 01</div>
+      <h1 class="doc-title">Zásady ochrany<br>osobních údajů</h1>
+      <p class="doc-meta">Účinnost od: 1. 1. 2025 &nbsp;·&nbsp; Poslední aktualizace: 1. 1. 2025</p>
+
+      <div class="highlight-box">
+        Tento dokument popisuje, jak Branzly nakládá s osobními údaji, které nám předáte prostřednictvím kontaktního formuláře na tomto webu. Zpracováváme pouze údaje, které nám sami dobrovolně poskytnete — nic jiného neshromažďujeme.
+      </div>
+
+      <h2>Správce osobních údajů</h2>
+      <p>
+        Správcem osobních údajů je:<br>
+        <strong style="color:#fff">[DOPLŇTE: Jméno a příjmení]</strong>, jednající pod obchodním názvem <strong style="color:#fff">Branzly</strong><br>
+        Sídlo: Plzeň, Česká republika<br>
+        IČO: <strong style="color:#fff">[DOPLŇTE PO REGISTRACI]</strong><br>
+        E-mail: <a href="mailto:agencybranzly@gmail.com" style="color:var(--accent2)">agencybranzly@gmail.com</a>
+      </p>
+      <p style="color:var(--muted); font-size:12px; font-family:var(--mono); letter-spacing:0.08em">
+        Pokud dosud není živnostenský list vydán, jedná se o fyzickou osobu zamýšlející provozovat podnikatelskou činnost. IČO bude doplněno ihned po registraci.
+      </p>
+
+      <h2>Jaké údaje zpracováváme</h2>
+      <p>Zpracováváme výhradně údaje, které nám sami vyplníte v kontaktním formuláři:</p>
+      <ul>
+        <li>Jméno a příjmení</li>
+        <li>E-mailová adresa</li>
+        <li>Název společnosti (pokud jej uvedete)</li>
+        <li>Popis projektu nebo dotazu</li>
+        <li>Zájem o konkrétní službu</li>
+      </ul>
+      <p>Neprovádíme žádné automatizované profilování ani nesbíráme žádné jiné údaje (technické logy, cookies pro sledování atp.).</p>
+
+      <h2>Účel a právní základ zpracování</h2>
+      <ul>
+        <li><strong style="color:#fff">Odpovězení na váš dotaz</strong> — abychom vám mohli odpovědět a případně připravit nabídku. Právní základ: oprávněný zájem (čl. 6 odst. 1 písm. f GDPR) a plnění předsmluvních vztahů (čl. 6 odst. 1 písm. b GDPR).</li>
+        <li><strong style="color:#fff">Vedení obchodní komunikace</strong> — pokud se stane, že budete naším klientem, uchováme vaše kontaktní údaje po dobu trvání spolupráce a 3 roky po jejím ukončení pro případ právních nároků. Právní základ: plnění smlouvy a zákonná povinnost.</li>
+      </ul>
+
+      <h2>Jak dlouho údaje uchováváme</h2>
+      <ul>
+        <li>Pokud z vašeho dotazu nevznikne žádná spolupráce, uchováme vaše údaje po dobu <strong style="color:#fff">6 měsíců</strong> od přijetí zprávy, poté je smažeme.</li>
+        <li>Pokud se stanete klientem, uchováme relevantní údaje po dobu <strong style="color:#fff">3 let</strong> od ukončení spolupráce, a to z důvodu případných právních nároků nebo daňové povinnosti.</li>
+      </ul>
+
+      <h2>Příjemci osobních údajů</h2>
+      <p>Vaše osobní údaje neprodáváme, nepronajímáme ani neposkytujeme třetím stranám pro jejich marketingové účely. Mohou mít k nim přístup pouze:</p>
+      <ul>
+        <li><strong style="color:#fff">Google LLC</strong> — prostřednictvím služby Gmail (agencybranzly@gmail.com), která slouží jako příjemce zpráv z kontaktního formuláře. Google zpracovává údaje dle svých podmínek a je certifikován pro přenos do USA dle rámce EU–US Data Privacy Framework.</li>
+      </ul>
+      <p>Nemáme v úmyslu předávat údaje do zemí mimo EU/EHP bez adekvátní úrovně ochrany.</p>
+
+      <h2>Vaše práva</h2>
+      <p>Jako subjekt údajů máte tato práva, která můžete kdykoli uplatnit zasláním e-mailu na <a href="mailto:agencybranzly@gmail.com" style="color:var(--accent2)">agencybranzly@gmail.com</a>:</p>
+      <ul>
+        <li><strong style="color:#fff">Právo na přístup</strong> — zjistit, zda a jaké údaje o vás zpracováváme</li>
+        <li><strong style="color:#fff">Právo na opravu</strong> — opravit nepřesné nebo neúplné údaje</li>
+        <li><strong style="color:#fff">Právo na výmaz</strong> — požádat o smazání vašich údajů („právo být zapomenut"), pokud není zpracování nadále nutné</li>
+        <li><strong style="color:#fff">Právo na omezení zpracování</strong> — omezit způsob, jakým s vašimi údaji nakládáme</li>
+        <li><strong style="color:#fff">Právo na přenositelnost</strong> — získat vaše údaje ve strojově čitelném formátu</li>
+        <li><strong style="color:#fff">Právo vznést námitku</strong> — proti zpracování na základě oprávněného zájmu</li>
+        <li><strong style="color:#fff">Právo podat stížnost</strong> — u Úřadu pro ochranu osobních údajů (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, <a href="https://www.uoou.cz" style="color:var(--accent2)" target="_blank">www.uoou.cz</a></li>
+      </ul>
+      <p>Na vaši žádost odpovíme bez zbytečného odkladu, nejpozději do 30 dnů.</p>
+
+      <h2>Zabezpečení údajů</h2>
+      <p>Přijali jsme přiměřená technická a organizační opatření k ochraně vašich osobních údajů před neoprávněným přístupem, ztrátou nebo zničením. Komunikace probíhá přes zabezpečené kanály (HTTPS, šifrovaný e-mail).</p>
+
+      <h2>Změny tohoto dokumentu</h2>
+      <p>Tento dokument můžeme aktualizovat. O zásadních změnách vás informujeme e-mailem, pokud jste nám ho poskytli. Datum poslední aktualizace je uvedeno v záhlaví dokumentu.</p>
+
+      <div class="contact-box">
+        <p><strong>Kontakt pro uplatnění práv a dotazy k ochraně osobních údajů:</strong><br>
+        E-mail: <a href="mailto:agencybranzly@gmail.com">agencybranzly@gmail.com</a><br>
+        Odpovídáme do 24 hodin v pracovní dny.</p>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════
+         2. PODMÍNKY UŽITÍ
+    ════════════════════════════════════════ -->
+    <section class="doc-section" id="podminky">
+
+      <div class="doc-eyebrow">// Právní dokumenty · 02</div>
+      <h1 class="doc-title">Podmínky<br>užití webu</h1>
+      <p class="doc-meta">Účinnost od: 1. 1. 2025 &nbsp;·&nbsp; Poslední aktualizace: 1. 1. 2025</p>
+
+      <div class="highlight-box">
+        Používáním tohoto webu souhlasíte s níže uvedenými podmínkami. Pokud s nimi nesouhlasíte, web prosím nepoužívejte.
+      </div>
+
+      <h2>Provozovatel webu</h2>
+      <p>
+        Tento web provozuje:<br>
+        <strong style="color:#fff">[DOPLŇTE: Jméno a příjmení]</strong>, obchodní název <strong style="color:#fff">Branzly</strong><br>
+        Sídlo: Plzeň, Česká republika<br>
+        IČO: <strong style="color:#fff">[DOPLŇTE PO REGISTRACI]</strong><br>
+        E-mail: <a href="mailto:agencybranzly@gmail.com" style="color:var(--accent2)">agencybranzly@gmail.com</a>
+      </p>
+
+      <h2>Účel webu</h2>
+      <p>Web slouží k prezentaci služeb agentury Branzly (vývoj webu, mobilní aplikace, AI automatizace, AI chatboti, datová analytika) a k umožnění kontaktu ze strany potenciálních klientů prostřednictvím kontaktního formuláře.</p>
+
+      <h2>Duševní vlastnictví</h2>
+      <p>Veškerý obsah tohoto webu — texty, grafika, loga, vizuální design, kód, animace a ostatní materiály — je chráněn autorským zákonem (zákon č. 121/2000 Sb.) a je výhradním majetkem provozovatele, pokud není výslovně uvedeno jinak.</p>
+      <ul>
+        <li>Je zakázáno kopírovat, reprodukovat, šířit nebo upravovat jakýkoli obsah webu bez předchozího písemného souhlasu provozovatele.</li>
+        <li>Je zakázáno používat obsah webu pro komerční účely třetích stran.</li>
+        <li>Citace nebo sdílení odkazu na web je povoleno za předpokladu, že je jasně uveden zdroj.</li>
+      </ul>
+
+      <h2>Přesnost informací</h2>
+      <p>Snažíme se, aby informace na webu byly aktuální a přesné. Přesto neposkytujeme žádné záruky ohledně úplnosti, přesnosti nebo aktuálnosti obsahu. Ceny, podmínky a dostupnost služeb se mohou měnit — závazné informace jsou vždy sjednány individuálně ve smlouvě o dílo nebo jiném smluvním dokumentu.</p>
+
+      <h2>Dostupnost webu</h2>
+      <p>Provozovatel neposkytuje záruku nepřetržité dostupnosti webu. Web může být dočasně nedostupný z důvodu údržby, technických problémů nebo okolností mimo naši kontrolu. Za takovou nedostupnost neneseme odpovědnost.</p>
+
+      <h2>Kontaktní formulář</h2>
+      <p>Odesláním kontaktního formuláře nevzniká žádný smluvní závazek ani nárok na konkrétní plnění. Odeslání formuláře je pouze nezávaznou poptávkou, na jejímž základě vás budeme kontaktovat s nabídkou. Závazná smlouva vzniká výhradně písemným ujednáním podepsaným oběma stranami.</p>
+
+      <h2>Omezení odpovědnosti</h2>
+      <p>Provozovatel nenese odpovědnost za:</p>
+      <ul>
+        <li>Jakoukoli přímou či nepřímou škodu vzniklou použitím nebo nemožností použití tohoto webu</li>
+        <li>Obsah externích webů, na které tento web odkazuje</li>
+        <li>Technické problémy na straně uživatele (zařízení, internetové připojení, prohlížeč)</li>
+        <li>Rozhodnutí učiněná na základě informací zveřejněných na tomto webu</li>
+      </ul>
+
+      <h2>Rozhodné právo</h2>
+      <p>Tyto podmínky se řídí právem České republiky. Veškeré případné spory budou řešeny před příslušnými soudy v České republice.</p>
+
+      <h2>Změny podmínek</h2>
+      <p>Provozovatel si vyhrazuje právo tyto podmínky kdykoli změnit. Aktuální verze je vždy dostupná na této stránce. Pokračováním v používání webu po zveřejnění změn vyjadřujete souhlas s aktualizovanými podmínkami.</p>
+
+      <div class="contact-box">
+        <p><strong>Dotazy k podmínkám užití:</strong><br>
+        E-mail: <a href="mailto:agencybranzly@gmail.com">agencybranzly@gmail.com</a></p>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════
+         3. COOKIES
+    ════════════════════════════════════════ -->
+    <section class="doc-section" id="cookies">
+
+      <div class="doc-eyebrow">// Právní dokumenty · 03</div>
+      <h1 class="doc-title">Zásady<br>používání cookies</h1>
+      <p class="doc-meta">Účinnost od: 1. 1. 2025 &nbsp;·&nbsp; Poslední aktualizace: 1. 1. 2025</p>
+
+      <div class="highlight-box">
+        Tento web v současné době nepoužívá žádné analytické, marketingové ani sledovací cookies. Neinstalujeme do vašeho prohlížeče žádné soubory cookie, které by vás identifikovaly nebo sledovaly.
+      </div>
+
+      <h2>Co jsou cookies</h2>
+      <p>Cookies jsou malé textové soubory, které webové stránky ukládají do vašeho prohlížeče. Slouží různým účelům — od základního fungování webu až po sledování uživatelského chování nebo cílení reklamy.</p>
+
+      <h2>Jaké cookies tento web používá</h2>
+      <p>Tento web <strong style="color:#fff">nepoužívá žádné cookies</strong> pro analytické, marketingové ani sledovací účely.</p>
+      <p>Web může technicky pracovat s dočasnými session daty v paměti prohlížeče (sessionStorage) výhradně pro zajištění správného zobrazení interaktivních prvků webu. Tato data nejsou odesílána na žádný server a jsou smazána ihned po zavření záložky.</p>
+
+      <h2>Třetí strany</h2>
+      <p>Web využívá tyto externí zdroje, které mohou mít vlastní cookies politiku:</p>
+      <ul>
+        <li><strong style="color:#fff">Google Fonts</strong> — pro načítání písem. Google může zaznamenat IP adresu vašeho prohlížeče. Více informací: <a href="https://policies.google.com/privacy" style="color:var(--accent2)" target="_blank">policies.google.com/privacy</a></li>
+        <li><strong style="color:#fff">jsDelivr CDN</strong> — pro načítání knihoven Three.js a GSAP. CDN servery mohou zpracovávat IP adresu pro účely doručení obsahu. Více informací: <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" style="color:var(--accent2)" target="_blank">jsdelivr.com/privacy</a></li>
+      </ul>
+      <p>Žádná z těchto služeb nám neposkytuje osobní údaje o návštěvnících webu.</p>
+
+      <h2>Pokud v budoucnu nasadíme analytiku</h2>
+      <p>Pokud se v budoucnu rozhodneme implementovat analytické nástroje (např. Google Analytics nebo Plausible Analytics), tento dokument aktualizujeme a web bude informovat uživatele o nutnosti souhlasu v souladu se zákonem č. 127/2005 Sb. (zákon o elektronických komunikacích) a GDPR.</p>
+
+      <h2>Správa cookies ve vašem prohlížeči</h2>
+      <p>Ve svém prohlížeči můžete kdykoli spravovat, blokovat nebo mazat cookies. Navštivte nastavení prohlížeče:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" style="color:var(--accent2)" target="_blank">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/cs/kb/povoleni-zakazani-cookies" style="color:var(--accent2)" target="_blank">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/cs-cz/guide/safari/sfri11471/mac" style="color:var(--accent2)" target="_blank">Apple Safari</a></li>
+        <li><a href="https://support.microsoft.com/cs-cz/microsoft-edge/odstran%C4%9Bn%C3%AD-soubor%C5%AF-cookie-v-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" style="color:var(--accent2)" target="_blank">Microsoft Edge</a></li>
+      </ul>
+      <p>Protože tento web nepoužívá sledovací cookies, blokování cookies neovlivní funkčnost webu.</p>
+
+      <div class="contact-box">
+        <p><strong>Dotazy ke cookies:</strong><br>
+        E-mail: <a href="mailto:agencybranzly@gmail.com">agencybranzly@gmail.com</a></p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Branzly · Plzeň · Česká republika</p>
+    <p>Tyto dokumenty jsou právně závazné a platí pro všechny návštěvníky webu branzly.cz</p>
+  </footer>
+
+  <script>
+    function show(id, el) {
+      // hide all
+      document.querySelectorAll('.doc-section').forEach(s => s.classList.remove('visible'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      // show selected
+      document.getElementById(id).classList.add('visible');
+      el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return false;
+    }
+  </script>
+
+</body>
+</html>
